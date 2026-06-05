@@ -1,0 +1,109 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "athena-research"
+version = "0.1.0"
+description = "Your AI research companion. Local, private, powerful."
+readme = "README.md"
+authors = [
+    {name = "Kitsunnneee", email = "garbagedump072@gmail.com"}
+]
+license = {text = "MIT"}
+requires-python = ">=3.11"
+keywords = ["research", "ai", "llm", "local", "papers", "scientific"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+
+    # LLM
+    "ollama>=0.1.0",
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.20",
+    "langgraph>=0.0.20",
+
+    # Database
+    "sqlalchemy>=2.0",
+    "aiosqlite>=0.19",
+
+    # Vector Store
+    "chromadb>=0.4.0",
+
+    # Paper APIs
+    "arxiv>=2.0",
+    "semanticscholar>=0.5",
+    "biopython>=1.80",
+
+    # PDF Processing
+    "pymupdf>=1.23",
+    "pdfplumber>=0.10",
+
+    # CLI
+    "typer[all]>=0.9",
+    "rich>=13.0",
+
+    # Web Framework (for future Web UI)
+    "fastapi>=0.109",
+    "uvicorn[standard]>=0.27",
+
+    # Utilities
+    "aiohttp>=3.9",
+    "httpx>=0.26",
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.1",
+    "black>=23.0",
+    "ruff>=0.1",
+    "mypy>=1.7",
+    "ipython>=8.18",
+    "ipdb>=0.13",
+]
+
+[project.scripts]
+athena = "athena.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/Kitsunnneee/Athena-"
+Repository = "https://github.com/Kitsunnneee/Athena-.git"
+Issues = "https://github.com/Kitsunnneee/Athena-/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
