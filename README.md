@@ -16,12 +16,16 @@
 ## 🎯 Features
 
 ### Research Pipeline
-- **Scope Agent** - Refines research questions into searchable queries
-- **Explore Agent** - Searches 250M+ papers across arXiv, Semantic Scholar, PubMed
-- **Plan Agent** - Translates papers into executable methodologies
-- **Execute Agent** - Generates and runs experiment code
-- **Validate Agent** - Grounds claims in peer-reviewed evidence
-- **Critique Agent** - Adversarial review of methodology and results
+- **Idea Validator** ✨ - Validates research ideas before investing time (AVAILABLE NOW!)
+  - Sanity checks, novelty assessment, feasibility analysis
+  - Resource estimation, risk identification, ethical review
+  - Works with Ollama OR LMStudio
+- **Scope Agent** - Refines research questions into searchable queries (coming soon)
+- **Explore Agent** - Searches 250M+ papers across arXiv, Semantic Scholar, PubMed (coming soon)
+- **Plan Agent** - Translates papers into executable methodologies (coming soon)
+- **Execute Agent** - Generates and runs experiment code (coming soon)
+- **Validate Agent** - Grounds claims in peer-reviewed evidence (coming soon)
+- **Critique Agent** - Adversarial review of methodology and results (coming soon)
 
 ### Multi-Layer Memory
 - **Short-Term** - Conversation context (session-based)
@@ -67,23 +71,23 @@ athena init
 ### First Steps
 
 ```bash
-# Create a new research project
-athena project create "Improving Protein Folding Prediction"
+# Validate a research idea (NEW! ✨)
+athena validate "Use attention mechanisms to improve protein folding prediction"
 
-# Search for papers
-athena search "protein folding deep learning"
+# Quick sanity check
+athena validate "Your idea here" --level quick
 
-# Refine your research question
-athena scope "How can I improve protein folding accuracy?"
+# Deep validation with domain context
+athena validate "Your idea here" --level deep --domain "computational biology"
 
-# Generate a research plan
-athena plan
+# Check system status
+athena status
 
-# Run an experiment
-athena experiment run
-
-# Search your memory
-athena memory search "attention mechanisms"
+# Coming soon:
+# - Search for papers
+# - Generate research plans
+# - Run experiments
+# - Memory system
 ```
 
 ## 📚 Documentation

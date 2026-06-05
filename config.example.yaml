@@ -1,0 +1,175 @@
+# Athena Configuration Example
+# Copy this to ~/.athena/config.yaml to customize
+
+# LLM Provider Settings
+llm:
+  # Default provider: "ollama" or "lmstudio"
+  default_provider: "ollama"
+
+  # Provider URLs
+  providers:
+    ollama:
+      url: "http://localhost:11434"
+      timeout: 120
+    lmstudio:
+      url: "http://localhost:1234"
+      timeout: 120
+
+  # Model mappings (adjust model names based on what you have installed)
+  models:
+    # Fast model for simple tasks (search, classification)
+    fast:
+      provider: "ollama"
+      name: "llama3.2:3b"
+      temperature: 0.7
+      max_tokens: 4096
+
+    # Reasoning model for complex analysis
+    reasoning:
+      provider: "ollama"
+      name: "qwen2.5:32b"
+      temperature: 0.7
+      max_tokens: 8192
+
+    # Deep reasoning model for critical decisions
+    deep_reasoning:
+      provider: "ollama"
+      name: "deepseek-r1:70b"
+      temperature: 0.7
+      max_tokens: 16384
+
+    # Code generation model
+    code:
+      provider: "ollama"
+      name: "deepseek-coder:33b"
+      temperature: 0.5
+      max_tokens: 8192
+
+    # Validation model (factual accuracy)
+    validation:
+      provider: "ollama"
+      name: "qwen2.5:32b"
+      temperature: 0.5
+      max_tokens: 4096
+
+    # Embedding model
+    embedding:
+      provider: "ollama"
+      name: "nomic-embed-text"
+
+# Validation Settings
+validation:
+  # Default validation level: "quick", "standard", "deep"
+  default_level: "standard"
+
+  # Auto-save validation results
+  save_results: true
+  results_dir: "~/.athena/validations"
+
+# Paper Search Settings (coming soon)
+papers:
+  # Data sources priority
+  sources:
+    - "semantic_scholar"
+    - "arxiv"
+    - "pubmed"
+
+  # Semantic Scholar API
+  semantic_scholar:
+    api_key: null  # Optional, for higher rate limits
+    rate_limit: 1  # requests per second
+
+  # arXiv settings
+  arxiv:
+    rate_limit: 3
+
+  # PubMed settings
+  pubmed:
+    api_key: null  # Optional
+    rate_limit: 10
+
+  # Storage
+  storage_dir: "~/.athena/papers"
+  max_papers_per_project: 100
+
+# Database Settings
+database:
+  path: "~/.athena/athena.db"
+  backup_enabled: true
+  backup_interval: "daily"
+
+# Memory Settings
+memory:
+  enabled: true
+  # Memory consolidation (runs in background)
+  consolidation:
+    enabled: true
+    schedule: "daily"  # daily, weekly
+    time: "02:00"  # 2 AM
+
+  # Memory retention
+  retention:
+    episodic_memory_days: 365  # Keep interaction history for 1 year
+    long_term_memory: "permanent"
+
+# Experiment Settings (coming soon)
+experiments:
+  workspace_dir: "~/.athena/experiments"
+  isolation: "conda"  # "conda", "docker", "none"
+  default_timeout: 3600  # 1 hour
+  auto_save_code: true
+  auto_log_results: true
+
+# UI Settings
+cli:
+  # Display preferences
+  color_scheme: "auto"  # "auto", "dark", "light", "none"
+  verbosity: "normal"  # "quiet", "normal", "verbose", "debug"
+
+  # Progress indicators
+  show_progress: true
+  show_token_usage: false
+
+  # Confirmation prompts
+  confirm_destructive: true
+  confirm_long_running: true
+
+# Web UI Settings (coming soon)
+web:
+  enabled: false
+  host: "127.0.0.1"
+  port: 8000
+  auto_open_browser: true
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "~/.athena/athena.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Privacy & Security
+privacy:
+  # Encrypt database
+  encrypt_database: false
+  encryption_key_path: "~/.athena/encryption.key"
+
+  # Telemetry (disabled by default)
+  telemetry_enabled: false
+
+  # Cloud sync (for future collaborative features)
+  cloud_sync: false
+
+# Advanced
+advanced:
+  # Parallel processing
+  max_workers: 4
+
+  # Cache settings
+  cache_enabled: true
+  cache_dir: "~/.athena/cache"
+  cache_ttl: 3600  # 1 hour
+
+  # GPU settings
+  use_gpu: "auto"  # "auto", "yes", "no"
+  gpu_memory_fraction: 0.8
